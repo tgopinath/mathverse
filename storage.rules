@@ -1,0 +1,13 @@
+rules_version = '2';
+// Content assets: admins upload; signed-in parents' apps download. SVG/HTML are never accepted.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /assets/{file} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.token.admin == true
+        && ((request.resource.contentType.matches('image/(png|jpeg|webp|gif)') && request.resource.size < 1 * 1024 * 1024)
+         || (request.resource.contentType.matches('audio/(mpeg|ogg|wav|mp4|aac)') && request.resource.size < 2 * 1024 * 1024));
+    }
+    match /{all=**} { allow read, write: if false; }
+  }
+}

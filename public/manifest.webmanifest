@@ -1,0 +1,14 @@
+{
+  "name": "MathVerse",
+  "short_name": "MathVerse",
+  "description": "A universe of hands-on maths games for children aged 3 to 8.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#bfe9ff",
+  "theme_color": "#bfe9ff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

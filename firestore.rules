@@ -1,0 +1,91 @@
+rules_version = '2';
+// MathVerse Firestore rules for a DEDICATED project. The live setup shares gopinath-apps;
+// its rules are in firestore.gopinath-apps.rules.
+// MathVerse Firestore rules (Phase 6 backend). Parents own their children's data; content is
+// public-read for signed-in parents and writable only by admins (custom claim `admin: true`).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function isParent(parentId) { return signedIn() && request.auth.uid == parentId; }
+    function ownsChild(childId) {
+      return signedIn() && get(/databases/$(database)/documents/childProfiles/$(childId)).data.parentId == request.auth.uid;
+    }
+    function onlyKeys(keys) { return request.resource.data.keys().hasOnly(keys); }
+
+    match /users/{uid} {
+      allow read, delete: if isParent(uid);
+      allow create, update: if isParent(uid) && onlyKeys(['email', 'createdAt', 'accountRole'])
+        && request.resource.data.accountRole == 'parent';
+    }
+
+    // Sync channel used by the app today (same paths as the shared gopinath-apps setup).
+    match /users/{uid}/mathverse/family {
+      allow read, delete: if isParent(uid);
+      allow create, update: if isParent(uid) && onlyKeys(['data', 'schema', 'updatedAt'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 900000
+        && request.resource.data.schema == 1;
+    }
+    match /users/{uid}/mathverse/profile {
+      allow read, write: if isParent(uid);
+    }
+    match /mathverse/content {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.token.mathverseAdmin == true
+        && request.resource.data.pack is string && request.resource.data.pack.size() < 900000;
+    }
+
+    // Entity collections below are the future server model (Cloud Functions fan the snapshot out).
+    match /childProfiles/{childId} {
+      allow read, delete: if signedIn() && resource.data.parentId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.parentId == request.auth.uid
+        && onlyKeys(['parentId', 'nickname', 'ageGroup', 'avatar', 'companion', 'createdAt'])
+        && request.resource.data.nickname is string && request.resource.data.nickname.size() <= 14
+        && request.resource.data.ageGroup in ['little', 'curious', 'champion'];
+      allow update: if signedIn() && resource.data.parentId == request.auth.uid
+        && request.resource.data.parentId == resource.data.parentId;
+    }
+
+    // Sessions are append-only and validated; progress is recomputed server-side by a function.
+    match /gameSessions/{sessionId} {
+      allow read: if ownsChild(resource.data.childId);
+      allow create: if ownsChild(request.resource.data.childId)
+        && onlyKeys(['childId', 'gameId', 'startTime', 'endTime', 'attempts', 'correctAnswers', 'hintsUsed', 'completionStatus', 'stars', 'level'])
+        && request.resource.data.correctAnswers <= request.resource.data.attempts
+        && request.resource.data.attempts <= 50
+        && request.resource.data.endTime >= request.resource.data.startTime;
+      allow update, delete: if false;
+    }
+    match /skillProgress/{docId} {
+      allow read: if ownsChild(resource.data.childId);
+      allow write: if false; // written only by Cloud Functions from validated sessions
+    }
+    match /rewards/{docId} {
+      allow read: if ownsChild(resource.data.childId);
+      allow write: if false;
+    }
+    match /settings/{childId} {
+      allow read, write: if ownsChild(childId);
+    }
+
+    // Editorial content
+    match /worlds/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /games/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /skills/{id} { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /questions/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.published == true);
+      allow write: if isAdmin();
+    }
+
+    // Problem reports: parents create (no child identity), admins review.
+    match /reports/{id} {
+      allow create: if signedIn() && onlyKeys(['gameId', 'level', 'reason', 'ageGroup', 'createdAt', 'status', 'note'])
+        && request.resource.data.status == 'open'
+        && request.resource.data.reason in ['too-hard', 'broken', 'confusing', 'other'];
+      allow read, update: if isAdmin();
+      allow delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
