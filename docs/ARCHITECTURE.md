@@ -119,7 +119,7 @@ Levels are per skill, not per child: a champion can be on Level 3 in counting an
 | Money Market | `coins`, `money-add`, `change` (play rupees only, no real payments) |
 | Brain Puzzle Kingdom | `sequences`, `logic`, `classify` |
 
-40 skills in total, each with an objective, age bands and prerequisites (`src/data/curriculum.ts`).
+43 skills in total, each with an objective, age bands and prerequisites (`src/data/curriculum.ts`).
 
 ### Game catalogue (33, all built)
 
@@ -170,7 +170,7 @@ For each skill the engine keeps the last 10 results and a level (1–3).
 ## 6. Rewards (built — `src/lib/rewards.ts`)
 
 Stars per game (1 for finishing, 2 for ≥ 50 % first-try, 3 for ≥ 80 %), XP, coins,
-55 stickers (a gold sticker for each of the 33 games plus 22 milestones), world badges, a daily mission (play 3 games), and a costume wardrobe bought with
+57 stickers (a gold sticker for each of the 35 games plus 22 milestones), world badges, a daily mission (play 3 games), and a costume wardrobe bought with
 earned coins at fixed prices. Worlds open as stars are collected. **No loot boxes, no random
 paid rewards, no streak punishment, no real money.**
 
@@ -273,7 +273,7 @@ Sync turns on only when the build has `VITE_FIREBASE_*` config (now set in `.env
 |---|---|---|
 | 1 Foundation | Architecture, design system, companions, navigation, child profiles, parental gate | **Done** |
 | 2 Core learning | Number Forest, Addition Village, Subtraction Mountain, 8 games, game framework | **Done** |
-| 3 Full universe | All 10 worlds, 33 games, 40 skills, Phase 3 art (objects, shapes, play money, draggable clock) | **Done** — recorded narration and Tamil/Hindi text for the new games still to do |
+| 3 Full universe | All 10 worlds, 35 games (Fraction Wall and Story Time added later), 43 skills, Phase 3 art (objects, shapes, play money, draggable clock) | **Done** — recorded narration and Tamil/Hindi text for the new games still to do |
 | 4 Learning intelligence | Skill tracking, adaptation, recommendations, curriculum map | **Done (local)** |
 | 5a Parent dashboard | Time, accuracy, mastery, trends, recommendations, limits, privacy controls, parent PIN, data retention | **Done (local)** |
 | 3b Content polish | Recorded voice packs, Tamil/Hindi strings for the 25 new games, educator review | Next |

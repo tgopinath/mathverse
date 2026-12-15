@@ -10,7 +10,12 @@ design system, curriculum map, learning engine and roadmap.
 
 - **10 worlds:** Number Forest, Addition Village, Subtraction Mountain, Multiplication Galaxy,
   Candy Kingdom, Shape City, Measurement Island, Time Town, Money Market, Brain Puzzle Kingdom
-- **33 games**, each with 3 levels, covering 40 skills (see the catalogue in docs/ARCHITECTURE.md)
+- **35 games**, each with 3 levels, covering 43 skills (see the catalogue in docs/ARCHITECTURE.md)
+- **Fraction Wall** (Candy Kingdom) goes past halves and quarters: compare unit fractions, find
+  equal fractions (2/3 = 4/6) and write tenths as decimals (0.7)
+- **Story Time** (Brain Puzzle Kingdom): short narrated picture stories set at home, the market,
+  a temple festival and Deepavali, each ending in an adding, taking-away, groups or sharing question.
+  Story text is English for now; Tamil and Hindi fall back to English like the other Phase 3 games
 - Six companions with seven moods and six costumes, stickers, badges, coins, daily mission
 - Adaptive learning engine (per-skill levels, mastery, hints, never speed-based)
 - Parent gate, dashboard (time, accuracy, skill status, heatmap, insights), play limits,

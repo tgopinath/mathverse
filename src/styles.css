@@ -809,3 +809,23 @@ textarea.text-input { padding: 10px 14px; resize: vertical; font-family: inherit
 .match-btn.is-done { background: #e5f8ec; opacity: 0.6; }
 .match-btn .qty-dots i { width: 16px; height: 16px; }
 .word-choice.is-wrong { opacity: 0.35; }
+
+/* Fraction Wall and Story Time */
+.scene-frac, .scene-story { display: grid; align-content: center; gap: 14px; padding: 12px; }
+.frac-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.frac-pick { display: grid; gap: 10px; justify-items: center; background: #fff; border: 3px solid transparent; border-radius: 20px; padding: 12px; box-shadow: var(--press); }
+.frac-pick.is-wrong { opacity: 0.35; }
+.frac-stack { display: grid; gap: 6px; }
+.frac-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.frac-bar { display: flex; width: 100%; min-width: 120px; height: 44px; border: 3px solid var(--ink); border-radius: 10px; overflow: hidden; background: #fff; }
+.frac-bar i { flex: 1; border-left: 2px solid var(--ink); transition: background 0.2s; }
+.frac-bar i:first-child { border-left: 0; }
+.frac-bar i.on { background: #ff9ec2; }
+.story-book { display: grid; gap: 10px; max-width: 560px; width: 100%; margin: 0 auto; }
+.story-page { background: #fff; border-radius: 18px; padding: 12px 16px; box-shadow: var(--press); }
+.story-page p { margin: 0 0 6px; font-size: 20px; font-weight: 700; line-height: 1.35; }
+.story-page:last-child p { color: var(--grape); }
+.story-items { display: flex; flex-wrap: wrap; gap: 2px; }
+.story-items .gone { opacity: 0.2; filter: grayscale(1); }
+.story-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.story-plate { background: #fff7d6; border-radius: 14px; padding: 4px 6px; }
