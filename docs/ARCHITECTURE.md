@@ -118,8 +118,10 @@ Levels are per skill, not per child: a champion can be on Level 3 in counting an
 | Time Town | `routines`, `calendar`, `clock` |
 | Money Market | `coins`, `money-add`, `change` (play rupees only, no real payments) |
 | Brain Puzzle Kingdom | `sequences`, `logic`, `classify` |
+| Candy Kingdom (Grade 5) | `fraction-add`, `fraction-multiply`, `decimal-place`, `decimal-ops` |
+| Word Garden | `letters`, `read-words`, `sight-words` |
 
-43 skills in total, each with an objective, age bands and prerequisites (`src/data/curriculum.ts`).
+50 skills in total, each with an objective, age bands and prerequisites (`src/data/curriculum.ts`).
 
 ### Game catalogue (33, all built)
 
@@ -134,6 +136,8 @@ Levels are per skill, not per child: a champion can be on Level 3 in counting an
 | Measurement Island | **Measuring Mission** compare → measure with blocks → balance kilogram weights · **Fill It Up** full/empty/half → pour cups → how many more |
 | Time Town | **Clock Adventure** drag clock hands: o'clock → half past → quarter times · **Day Planner** order a day → days of the week → months |
 | Money Market | **Little Supermarket** pay exactly with ₹1–₹50 → add two prices · **Change Maker** find the coin → give change from ₹10 → from ₹50/₹100 |
+| Candy Kingdom (Grade 5) | **Fraction Lab** related denominators → any unlike denominators and mixed numbers → multiply fractions and divide with unit fractions · **Decimal Dock** compare and round to thousandths → add and subtract → multiply and divide |
+| Word Garden | **Letter Sounds** first letter → last letter → missing middle vowel · **Read and Match** word → number phrase → sentence · **Sight Word Pop** three word lists |
 | Brain Puzzle Kingdom | **Math Maze** step through a counting path (1s, 2s, 3s, 5s) · **Number Sudoku** 3×3 → 4×4 · **Treasure Logic** odd one out → number rules → riddles |
 
 The prompt listed 30 games; Measurement Island, Time Town and Money Market each got a second game
@@ -170,7 +174,7 @@ For each skill the engine keeps the last 10 results and a level (1–3).
 ## 6. Rewards (built — `src/lib/rewards.ts`)
 
 Stars per game (1 for finishing, 2 for ≥ 50 % first-try, 3 for ≥ 80 %), XP, coins,
-57 stickers (a gold sticker for each of the 35 games plus 22 milestones), world badges, a daily mission (play 3 games), and a costume wardrobe bought with
+62 stickers (a gold sticker for each of the 40 games plus 22 milestones), world badges, a daily mission (play 3 games), and a costume wardrobe bought with
 earned coins at fixed prices. Worlds open as stars are collected. **No loot boxes, no random
 paid rewards, no streak punishment, no real money.**
 
@@ -280,3 +284,14 @@ Sync turns on only when the build has `VITE_FIREBASE_*` config (now set in `.env
 | 5b Admin CMS | Question bank (7 answer types), Bonus Challenges, world/game/skill editor, assets, performance, reports, content packs, security rules | **Done (local)** — cloud publishing and admin accounts arrive with Firebase in Phase 6 |
 | 6 Cross-platform | Capacitor Android + iOS apps, offline web (precached service worker), native storage mirror, sync engine + Firebase adapter, release tooling | **Done** — cloud sync is switched on by adding your Firebase project config |
 | 7 Production | QA matrix, security audit, store listings, CI/CD, monitoring | Later |
+
+## Word Garden, Grade 5 and videos (added December 2026)
+
+- **Word Garden** is the 11th world and is marked `free`: it is open from the start and does not
+  count towards the star path, so reading sits alongside maths instead of behind it.
+- **Grade 5 fractions and decimals** live in `src/games/gen4.ts` (exact maths) and `grade5.tsx`.
+- **Videos** are rendered by `tools/videos/render.mjs` (needs Google Chrome and `playwright-core`).
+  It draws `scenes.js` on a canvas, records MP4 (H.264 + AAC) with MediaRecorder, fixes the MP4
+  header durations (`fixmp4.mjs`), and writes posters, WebVTT captions and `src/data/videos.json`.
+  The service worker leaves `.mp4` requests to the network so range requests and seeking work.
+- **Live tutors** are not built: they need real people.

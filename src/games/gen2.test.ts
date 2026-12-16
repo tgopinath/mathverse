@@ -11,9 +11,9 @@ const each = (fn: (level: Level, seed: number) => void, n = 300) => {
 };
 
 describe('curriculum', () => {
-  it('has 35 games across 10 open worlds, each world with at least two games', () => {
-    expect(GAMES.filter((g) => !g.bonus)).toHaveLength(35);
-    expect(GAMES.filter((g) => g.bonus)).toHaveLength(10);
+  it('has 40 games across 11 open worlds, each world with at least two games', () => {
+    expect(GAMES.filter((g) => !g.bonus)).toHaveLength(40);
+    expect(GAMES.filter((g) => g.bonus)).toHaveLength(11);
     for (const w of WORLDS) {
       expect(w.open).toBe(true);
       expect(gamesInWorld(w.id).filter((g) => !g.bonus).length).toBeGreaterThanOrEqual(2);

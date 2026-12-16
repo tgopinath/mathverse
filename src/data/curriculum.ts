@@ -6,7 +6,7 @@ export interface Skill {
   id: string;
   title: string;
   objective: string;
-  category: 'number' | 'addition' | 'subtraction' | 'multiplication' | 'division' | 'geometry' | 'measurement' | 'time' | 'money' | 'logic';
+  category: 'number' | 'addition' | 'subtraction' | 'multiplication' | 'division' | 'geometry' | 'measurement' | 'time' | 'money' | 'logic' | 'reading';
   ages: AgeGroup[];
   prerequisites: string[];
 }
@@ -33,6 +33,10 @@ export const SKILLS: Skill[] = [
   { id: 'fractions', title: 'Fractions', objective: 'Recognise halves, quarters and simple fractions of a whole.', category: 'division', ages: ['curious', 'champion'], prerequisites: ['sharing'] },
   { id: 'fraction-compare', title: 'Comparing fractions', objective: 'Compare unit fractions and find equivalent fractions.', category: 'division', ages: ['champion'], prerequisites: ['fractions'] },
   { id: 'decimals', title: 'Tenths and decimals', objective: 'Write tenths as decimals, such as 3/10 = 0.3.', category: 'division', ages: ['champion'], prerequisites: ['fraction-compare'] },
+  { id: 'fraction-add', title: 'Adding unlike fractions', objective: 'Add and subtract fractions with unlike denominators, including mixed numbers (Grade 5).', category: 'division', ages: ['champion'], prerequisites: ['fraction-compare'] },
+  { id: 'fraction-multiply', title: 'Multiplying and dividing fractions', objective: 'Multiply fractions, multiply a fraction by a whole number, and divide unit fractions and whole numbers (Grade 5).', category: 'division', ages: ['champion'], prerequisites: ['fraction-add'] },
+  { id: 'decimal-place', title: 'Thousandths', objective: 'Read, compare and round decimals to thousandths (Grade 5).', category: 'division', ages: ['champion'], prerequisites: ['decimals'] },
+  { id: 'decimal-ops', title: 'Decimal operations', objective: 'Add, subtract, multiply and divide decimals to hundredths and thousandths (Grade 5).', category: 'division', ages: ['champion'], prerequisites: ['decimal-place'] },
   { id: 'shapes-2d', title: '2D shapes', objective: 'Name and match circles, squares, triangles, rectangles and more.', category: 'geometry', ages: ['little', 'curious', 'champion'], prerequisites: [] },
   { id: 'shapes-3d', title: '3D shapes', objective: 'Recognise cubes, spheres, cylinders and cones in everyday things.', category: 'geometry', ages: ['curious', 'champion'], prerequisites: ['shapes-2d'] },
   { id: 'symmetry', title: 'Symmetry', objective: 'Complete a picture so both sides match.', category: 'geometry', ages: ['little', 'curious', 'champion'], prerequisites: [] },
@@ -50,6 +54,9 @@ export const SKILLS: Skill[] = [
   { id: 'sequences', title: 'Number paths', objective: 'Follow a counting rule through a maze.', category: 'logic', ages: ['little', 'curious', 'champion'], prerequisites: ['order'] },
   { id: 'logic', title: 'Logic grids', objective: 'Complete a mini sudoku using row and column rules.', category: 'logic', ages: ['curious', 'champion'], prerequisites: [] },
   { id: 'word-problems', title: 'Story problems', objective: 'Hear a short story and choose the sum that solves it.', category: 'logic', ages: ['curious', 'champion'], prerequisites: ['add-objects', 'sub-objects'] },
+  { id: 'letters', title: 'Letters and sounds', objective: 'Hear a word and find the letter it starts or ends with, or the vowel in the middle.', category: 'reading', ages: ['little', 'curious', 'champion'], prerequisites: [] },
+  { id: 'read-words', title: 'Reading words', objective: 'Read short words, number words and simple sentences and match them to pictures.', category: 'reading', ages: ['curious', 'champion'], prerequisites: ['letters'] },
+  { id: 'sight-words', title: 'Sight words', objective: 'Recognise common words like "the", "said" and "because" on sight.', category: 'reading', ages: ['little', 'curious', 'champion'], prerequisites: [] },
   { id: 'classify', title: 'Sorting and reasoning', objective: 'Find the odd one out and solve number riddles.', category: 'logic', ages: ['little', 'curious', 'champion'], prerequisites: [] },
 ];
 
@@ -57,7 +64,7 @@ export const skillById = (id: string) => SKILLS.find((s) => s.id === id)!;
 
 export type WorldId =
   | 'forest' | 'village' | 'mountain' | 'galaxy' | 'candy'
-  | 'shape' | 'measure' | 'time' | 'money' | 'puzzle';
+  | 'shape' | 'measure' | 'time' | 'money' | 'puzzle' | 'words';
 
 export interface World {
   id: WorldId;
@@ -67,6 +74,8 @@ export interface World {
   color2: string;
   sky: string;
   open: boolean;
+  /** Always open, whatever the maths stars (Word Garden: reading sits alongside maths). */
+  free?: boolean;
   objectives: string[];
   music: number[];
 }
@@ -79,12 +88,14 @@ export const WORLDS: World[] = [
   { id: 'mountain', title: 'Subtraction Mountain', tagline: 'Take away and find what is left', color: '#5b6be0', color2: '#c3cbff', sky: '#e2e7ff', open: true,
     objectives: ['Take objects away', 'Count what is left', 'Find how many were taken'], music: [57, 60, 64, 69, 64, 60] },
   { id: 'galaxy', title: 'Multiplication Galaxy', tagline: 'Equal groups among the stars', color: '#5b4bd6', color2: '#b9b0ff', sky: '#20184d', open: true, objectives: ['Make equal groups', 'Skip count in 2s, 3s, 4s, 5s and 10s', 'Build arrays', 'Times tables'], music: [55, 59, 62, 67, 71, 67, 62, 59] },
-  { id: 'candy', title: 'Candy Kingdom', tagline: 'Share sweets fairly', color: '#e2569b', color2: '#ffc2e0', sky: '#ffe6f2', open: true, objectives: ['Share fairly', 'Find how many each gets', 'Remainders', 'Halves, quarters and fractions', 'Equal fractions and decimals'], music: [64, 67, 71, 76, 71, 67] },
+  { id: 'candy', title: 'Candy Kingdom', tagline: 'Share sweets fairly', color: '#e2569b', color2: '#ffc2e0', sky: '#ffe6f2', open: true, objectives: ['Share fairly', 'Find how many each gets', 'Remainders', 'Halves, quarters and fractions', 'Equal fractions and decimals', 'Grade 5: add, subtract, multiply and divide fractions', 'Grade 5: decimals to thousandths'], music: [64, 67, 71, 76, 71, 67] },
   { id: 'shape', title: 'Shape City', tagline: 'Build with shapes', color: '#1f9fd8', color2: '#a6e3ff', sky: '#dff4ff', open: true, objectives: ['2D and 3D shapes', 'Build with shapes', 'Patterns', 'Symmetry'], music: [60, 64, 67, 69, 67, 64] },
   { id: 'measure', title: 'Measurement Island', tagline: 'Long, short, heavy, light', color: '#1fae94', color2: '#a8f0e0', sky: '#dcfff7', open: true, objectives: ['Longer, shorter, heavier, lighter', 'Measure length with blocks', 'Balance weights', 'Full, empty and cups'], music: [62, 65, 69, 72, 69, 65] },
   { id: 'time', title: 'Time Town', tagline: 'Tick-tock around the clock', color: '#e6a800', color2: '#ffe38a', sky: '#fff7d6', open: true, objectives: ['Daily routines', 'Days and months', "O'clock, half past and quarter times"], music: [60, 62, 64, 65, 67, 65, 64, 62] },
   { id: 'money', title: 'Money Market', tagline: 'Shop with play rupees', color: '#4f9d3a', color2: '#c6eba8', sky: '#eefbe3', open: true, objectives: ['Rupee coins and notes', 'Pay the right amount', 'Add prices', 'Give change'], music: [57, 61, 64, 69, 64, 61] },
   { id: 'puzzle', title: 'Brain Puzzle Kingdom', tagline: 'Patterns, mazes and logic', color: '#9b45b8', color2: '#e6b8f5', sky: '#f6e6ff', open: true, objectives: ['Number paths', 'Mini sudoku', 'Odd one out and riddles', 'Story problems'], music: [59, 62, 66, 71, 66, 62] },
+  { id: 'words', title: 'Word Garden', tagline: 'Read alongside your maths', color: '#2f9e8f', color2: '#a9ecd9', sky: '#e3fbf3', open: true, free: true,
+    objectives: ['Letters at the start, end and middle of words', 'Read short words and number words', 'Read simple sentences', 'Sight words'], music: [60, 65, 69, 72, 69, 65] },
 ];
 
 export const worldById = (id: string) => WORLDS.find((w) => w.id === id);
@@ -127,6 +138,8 @@ export const GAMES: GameMeta[] = [
   { id: 'candy-sharing', worldId: 'candy', title: 'Candy Sharing', blurb: 'Share candies fairly.', howTo: 'Tap a friend to give them a candy. Everyone must get the same.', skills: ['sharing'], levelSkills: { 3: ['remainders'] }, sprite: 'candy' },
   { id: 'pizza-party', worldId: 'candy', title: 'Pizza Party', blurb: 'Top a half, a quarter or a fraction.', howTo: 'Tap slices to add toppings until you have the right fraction.', skills: ['fractions'], sprite: 'pizzaslice' },
   { id: 'fraction-wall', worldId: 'candy', title: 'Fraction Wall', blurb: 'Bigger pieces, equal fractions and decimals.', howTo: 'Look at the bars. Pick the bigger piece, the matching fraction, or the decimal.', skills: ['fraction-compare'], levelSkills: { 3: ['decimals'] }, sprite: 'fracwall' },
+  { id: 'fraction-lab', worldId: 'candy', title: 'Fraction Lab', blurb: 'Add, take away, multiply and divide fractions.', howTo: 'Read the sum. Use the bars to help, then pick the answer in its simplest form.', skills: ['fraction-add'], levelSkills: { 3: ['fraction-multiply'] }, sprite: 'fracwall' },
+  { id: 'decimal-dock', worldId: 'candy', title: 'Decimal Dock', blurb: 'Compare, round and work with decimals.', howTo: 'Line up the decimal points. Pick the bigger number, the rounded number or the answer.', skills: ['decimal-place'], levelSkills: { 2: ['decimal-ops'], 3: ['decimal-ops'] }, sprite: 'ruler' },
   { id: 'shape-builder', worldId: 'shape', title: 'Shape Builder', blurb: 'Build houses, cars and rockets.', howTo: 'Look at the dotted outline. Pick the shape that fits it.', skills: ['shapes-2d'], sprite: 'house' },
   { id: 'shape-detective', worldId: 'shape', title: 'Shape Detective', blurb: 'Find shapes in everyday things.', howTo: 'Which things are shaped like the one on the sign? Tap them.', skills: ['shapes-2d'], levelSkills: { 3: ['shapes-3d'] }, sprite: 'dice' },
   { id: 'mirror-magic', worldId: 'shape', title: 'Mirror Magic', blurb: 'Make both sides match.', howTo: 'Tap squares on the right so it matches the left, like a mirror.', skills: ['symmetry'], sprite: 'window' },
@@ -141,10 +154,13 @@ export const GAMES: GameMeta[] = [
   { id: 'number-sudoku', worldId: 'puzzle', title: 'Number Sudoku', blurb: 'A tiny sudoku for big thinkers.', howTo: 'Fill each row and column with every number once.', skills: ['logic'], sprite: 'tile' },
   { id: 'treasure-logic', worldId: 'puzzle', title: 'Treasure Logic', blurb: 'Odd ones out and number riddles.', howTo: 'Find what does not belong, or solve the riddle, to open the chest.', skills: ['classify'], sprite: 'chest' },
   { id: 'story-time', worldId: 'puzzle', title: 'Story Time', blurb: 'Listen to a little story, then solve it.', howTo: 'Hear each page of the story. Then pick the number that answers the question.', skills: ['word-problems'], sprite: 'book' },
+  { id: 'letter-sounds', worldId: 'words', title: 'Letter Sounds', blurb: 'Which letter does the word start with?', howTo: 'Listen to the word for the picture. Tap the letter it starts with, ends with, or the missing middle letter.', skills: ['letters'], sprite: 'book' },
+  { id: 'read-match', worldId: 'words', title: 'Read and Match', blurb: 'Read the words, find the picture.', howTo: 'Read the word or sentence yourself. Tap the picture that matches it.', skills: ['read-words'], sprite: 'apple' },
+  { id: 'sight-pop', worldId: 'words', title: 'Sight Word Pop', blurb: 'Hear a word and pop it.', howTo: 'Listen to the word. Pop the bubble that shows it.', skills: ['sight-words'], sprite: 'bubble' },
 ];
 
 // One Bonus Challenges game per world, filled from the admin question bank.
-for (const w of ['forest', 'village', 'mountain', 'galaxy', 'candy', 'shape', 'measure', 'time', 'money', 'puzzle'] as WorldId[]) {
+for (const w of ['forest', 'village', 'mountain', 'galaxy', 'candy', 'shape', 'measure', 'time', 'money', 'puzzle', 'words'] as WorldId[]) {
   GAMES.push({ id: `bonus-${w}`, worldId: w, title: 'Bonus Challenges', blurb: 'New challenges from the MathVerse team.', howTo: 'Listen to each challenge and answer it your way.', skills: ['count-10'], sprite: 'star3', hidden: true, bonus: true });
 }
 

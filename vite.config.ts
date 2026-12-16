@@ -34,7 +34,7 @@ function production(): Plugin {
         for (const f of readdirSync(d)) {
           const p = join(d, f);
           if (statSync(p).isDirectory()) walk(p);
-          else if (!/sw\.js$|\.map$|\.woff$/.test(f)) files.push('./' + relative(outDir, p).split('\\').join('/'));
+          else if (!/sw\.js$|\.map$|\.woff$|\.mp4$/.test(f)) files.push('./' + relative(outDir, p).split('\\').join('/'));
         }
       };
       walk(outDir);

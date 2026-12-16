@@ -10,6 +10,7 @@ import { Rewards } from './screens/Rewards';
 import { Play } from './screens/Play';
 import { Gate, ParentDashboard } from './screens/Parent';
 import { Admin } from './screens/Admin';
+import { Videos } from './screens/Videos';
 
 export function App() {
   const route = useRoute();
@@ -27,7 +28,7 @@ export function App() {
   const [path, query = ''] = route.split('?');
   const params = new URLSearchParams(query);
   const seg = path.split('/').filter(Boolean);
-  const needsChild = ['home', 'map', 'world', 'play', 'rewards'].includes(seg[0]);
+  const needsChild = ['home', 'map', 'world', 'play', 'rewards', 'videos'].includes(seg[0]);
   if (needsChild && !child) return <Welcome />;
 
   switch (seg[0]) {
@@ -47,6 +48,8 @@ export function App() {
       return <WorldScreen key={seg[1]} id={seg[1]} />;
     case 'play':
       return <Play key={seg[1]} gameId={seg[1]} />;
+    case 'videos':
+      return <Videos key={seg[1] ?? 'list'} id={seg[1]} />;
     case 'rewards':
       return <Rewards />;
     case 'parent':

@@ -185,7 +185,7 @@ function Line({ q, locked, onAnswer, showHint }: P) {
   );
 }
 
-const WORLD_IDS: WorldId[] = ['forest', 'village', 'mountain', 'galaxy', 'candy', 'shape', 'measure', 'time', 'money', 'puzzle'];
+const WORLD_IDS: WorldId[] = ['forest', 'village', 'mountain', 'galaxy', 'candy', 'shape', 'measure', 'time', 'money', 'puzzle', 'words'];
 
 export const BONUS_DEFS: GameDef[] = WORLD_IDS.map((w) =>
   defineGame<Question>({

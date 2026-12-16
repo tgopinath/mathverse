@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url('/font.woff2') format('woff2'); } body { margin: 0; }</style>
+<canvas id="c" width="640" height="360"></canvas>
+<script type="module">
+import { VIDEOS, TUNES, W, H } from './scenes.js';
+const c = document.getElementById('c').getContext('2d');
+await document.fonts.load('800 40px "Baloo 2"');
+
+/** Records one video in real time from the canvas plus a synthesized tune. Returns base64 data. */
+window.renderVideo = async (id, mime) => {
+  const v = VIDEOS.find((x) => x.id === id);
+  const ac = new AudioContext();
+  const dest = ac.createMediaStreamDestination();
+  const master = ac.createGain(); master.gain.value = 0.12; master.connect(dest);
+  const beat = 0.5, tune = TUNES[id], t0 = ac.currentTime + 0.1;
+  for (let i = 0; i * beat < v.dur - 1; i++) {
+    const o = ac.createOscillator(); const g = ac.createGain();
+    o.type = 'triangle'; o.frequency.value = 440 * Math.pow(2, (tune[i % tune.length] - 69) / 12);
+    const s = t0 + i * beat;
+    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(1, s + 0.02); g.gain.exponentialRampToValueAtTime(0.001, s + beat * 0.9);
+    o.connect(g); g.connect(master); o.start(s); o.stop(s + beat);
+  }
+  const stream = new MediaStream([...document.getElementById('c').captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 450_000, audioBitsPerSecond: 48_000 });
+  const chunks = [];
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  const done = new Promise((r) => (rec.onstop = r));
+  const start = performance.now();
+  rec.start(1000);
+  await new Promise((resolve) => {
+    const frame = () => {
+      const t = (performance.now() - start) / 1000;
+      c.clearRect(0, 0, W, H);
+      v.draw(c, Math.min(t, v.dur));
+      if (t < v.dur) requestAnimationFrame(frame); else resolve();
+    };
+    frame();
+  });
+  rec.stop(); await done; ac.close();
+  const blob = new Blob(chunks, { type: mime });
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+
+/** Draws one frame at time t and returns a JPEG poster. */
+window.poster = (id, t) => { const v = VIDEOS.find((x) => x.id === id); c.clearRect(0, 0, W, H); v.draw(c, t); return document.getElementById('c').toDataURL('image/jpeg', 0.8); };
+window.ready = true;
+</script>

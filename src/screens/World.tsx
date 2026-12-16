@@ -12,16 +12,17 @@ import { Shell } from './Child';
 
 export const WORLD_ART: Record<WorldId, string> = {
   forest: 'tree', village: 'house', mountain: 'mountain', galaxy: 'rocket', candy: 'candy',
-  shape: 'shapes', measure: 'ruler', time: 'clock', money: 'coin', puzzle: 'puzzle',
+  shape: 'shapes', measure: 'ruler', time: 'clock', money: 'coin', puzzle: 'puzzle', words: 'book',
 };
 
 const STEP = 168;
-const xFor = (i: number) => [30, 68, 34, 70, 30, 66, 32, 70, 30, 68][i];
+const xFor = (i: number) => [30, 68, 34, 70, 30, 66, 32, 70, 30, 68, 34][i];
 
 /* ───────── World map ───────── */
 export function WorldMap() {
   const { child, t, stars, unlocked, settings } = useChild();
-  const current = WORLDS.reduce((acc, w, i) => (unlocked.has(w.id) ? i : acc), 0);
+  // Free worlds (Word Garden) are always open, so they don't mark how far the child has come.
+  const current = WORLDS.reduce((acc, w, i) => (unlocked.has(w.id) && !w.free ? i : acc), 0);
   const [walker, setWalker] = useState(current);
   const [walking, setWalking] = useState(false);
   const [note, setNote] = useState<string | null>(null);

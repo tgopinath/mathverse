@@ -1,6 +1,8 @@
 import type { GameDef } from './kit';
 import { fractionWall, storyTime } from './stories';
 import { BONUS_DEFS } from './bonus';
+import { decimalDock, fractionLab } from './grade5';
+import { letterSounds, readMatch, sightPop } from './reading';
 import { animalCounter, bubbleNumbers, fruitBasket, numberTrain } from './forest';
 import { fruitAddition, numberBridge } from './village';
 import { balloonPop, candyTakeaway } from './mountain';
@@ -22,6 +24,8 @@ export const GAME_DEFS: Record<string, GameDef> = Object.fromEntries(
     supermarket, changeMaker,
     mathMaze, numberSudoku, treasureLogic,
     fractionWall, storyTime,
+    fractionLab, decimalDock,
+    letterSounds, readMatch, sightPop,
     ...BONUS_DEFS,
   ].map((g) => [g.id, g]),
 );

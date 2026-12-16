@@ -45,7 +45,7 @@ export function isWorldUnlocked(
 ): boolean {
   const w = WORLDS.find((x) => x.id === world)!;
   if (!w.open) return false;
-  if (unlockAll || world === WORLDS[0].id) return true;
+  if (unlockAll || world === WORLDS[0].id || w.free) return true;
   return starsBefore(world, gameStars) >= starsNeeded(world, age);
 }
 

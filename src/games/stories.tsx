@@ -6,7 +6,7 @@ import { fracAnswer, genFrac, genStory, type FracQ, type StoryQ } from './gen3';
 import { defineGame, type GameProps, type T } from './kit';
 
 /* ───────────── 34 · Fraction Wall ───────────── */
-function Bar({ parts, shade, label, hint }: { parts: number; shade: number; label?: string; hint?: boolean }) {
+export function Bar({ parts, shade, label, hint }: { parts: number; shade: number; label?: string; hint?: boolean }) {
   return (
     <div className={`frac-bar ${hint ? 'glow' : ''}`} role="img" aria-label={label ?? `${shade} of ${parts} parts shaded`}>
       {Array.from({ length: parts }, (_, i) => <i key={i} className={i < shade ? 'on' : ''} />)}

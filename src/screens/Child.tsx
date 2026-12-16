@@ -234,6 +234,15 @@ export function Home() {
         )}
       </section>
 
+      <button type="button" className="card continue watch-card" onClick={() => { sfx('tap'); go('/videos'); }}>
+        <span className="continue-art"><Icon name="play" size={52} /></span>
+        <span className="continue-text">
+          <small>{t('vid_title')}</small>
+          <b>{t('vid_open')}</b>
+          <span>{t('vid_card')}</span>
+        </span>
+      </button>
+
       <section className="card progress-card">
         <h2>{t('your_progress')}</h2>
         <div className="world-progress">

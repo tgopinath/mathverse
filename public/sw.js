@@ -17,6 +17,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Videos stream with range requests; leave them to the network (the native apps bundle them).
+  if (/\/videos\/[^/]+\.mp4$/.test(new URL(req.url).pathname)) return;
   if (req.mode === 'navigate') {
     // Network first so updates arrive, cached shell when offline.
     e.respondWith(fetch(req).catch(() => caches.match('./index.html')));

@@ -829,3 +829,53 @@ textarea.text-input { padding: 10px 14px; resize: vertical; font-family: inherit
 .story-items .gone { opacity: 0.2; filter: grayscale(1); }
 .story-groups { display: flex; flex-wrap: wrap; gap: 8px; }
 .story-plate { background: #fff7d6; border-radius: 14px; padding: 4px 6px; }
+
+/* Fraction Lab and Decimal Dock (Grade 5) */
+.frac-sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.frac-op { font-size: 32px; font-weight: 800; color: var(--grape); }
+.frac-card.whole b, .frac-card.ask b { font-size: 34px; }
+.frac-mixed { display: inline-flex; align-items: center; gap: 4px; }
+.frac-whole { font-size: 34px; font-weight: 800; }
+.frac-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+.frac-option { min-height: 84px; }
+.frac-option .frac-card { box-shadow: none; padding: 4px 10px; background: transparent; }
+.object-grid.two { grid-template-columns: 1fr 1fr; max-width: 360px; align-self: center; width: 100%; }
+.equation.big { overflow-wrap: anywhere; }
+
+/* Word Garden */
+.scene-read { display: grid; align-content: center; justify-items: center; gap: 14px; padding: 12px; }
+.read-picture { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 24px; padding: 10px 16px; box-shadow: var(--press); }
+.read-word { margin: 0; font-size: 44px; font-weight: 800; letter-spacing: 6px; white-space: pre; }
+.read-sentence { margin: 0; font-size: 30px; font-weight: 800; text-align: center; line-height: 1.3; background: #fff; border-radius: 20px; padding: 10px 18px; box-shadow: var(--press); max-width: 560px; }
+.read-hint { display: flex; align-items: center; gap: 8px; }
+.letter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.letter-tile { width: 76px; height: 76px; border-radius: 20px; background: #fff; border: 3px solid #2f9e8f; font-size: 42px; font-weight: 800; box-shadow: var(--press); }
+.letter-tile.is-wrong, .sight-bubble.is-wrong, .read-card.is-wrong { opacity: 0.35; }
+.read-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 620px; }
+.read-card { align-content: center; gap: 6px; min-height: 120px; }
+.read-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.sight-bubbles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 380px; }
+.sight-bubble { aspect-ratio: 1.6; border-radius: 999px; background: radial-gradient(circle at 30% 30%, #fff, #c9f3ea); border: 3px solid #2f9e8f; font-size: 30px; font-weight: 800; box-shadow: var(--press); }
+@media (max-width: 420px) {
+  .read-cards { grid-template-columns: 1fr; }
+  .read-card { min-height: 84px; }
+  .letter-tile { width: 64px; height: 64px; font-size: 34px; }
+  .read-sentence { font-size: 24px; }
+}
+
+/* Videos */
+.watch-card .continue-art { background: #ffe6f2; color: #e2569b; }
+.videos-head { display: flex; align-items: center; gap: 12px; }
+.videos-head h1 { margin: 0; font-size: 26px; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.video-card { display: grid; gap: 4px; text-align: left; background: #fff; border-radius: var(--radius); padding: 10px; box-shadow: var(--press); border: 3px solid transparent; }
+.video-card b { font-size: 20px; }
+.video-card > span:last-child { color: var(--ink-2); font-weight: 600; }
+.video-thumb { position: relative; display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--w); }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 60px; height: 60px; border-radius: 50%; background: #fffd; display: grid; place-items: center; color: var(--ink); }
+.video-thumb small { position: absolute; right: 8px; bottom: 6px; background: #0008; color: #fff; border-radius: 8px; padding: 0 6px; font-weight: 700; }
+.player { display: grid; gap: 12px; justify-items: center; }
+.player-video { width: 100%; max-width: 860px; aspect-ratio: 16 / 9; border-radius: 18px; background: #000; }
+.player-caption { margin: 0; font-size: 22px; font-weight: 800; text-align: center; min-height: 2.6em; }
+.video-note { color: var(--ink-2); font-size: 14px; text-align: center; margin: 12px 8px; }
