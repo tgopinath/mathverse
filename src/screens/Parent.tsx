@@ -8,7 +8,7 @@ import { hashSecret, newSalt } from '../lib/content';
 import { account, syncNow, useSync } from '../lib/sync';
 import { isWorldComplete, isWorldUnlocked, worldStars } from '../lib/rewards';
 import { parentInsights, recommendNext } from '../lib/recommend';
-import { LANGS } from '../lib/i18n';
+import { openLanguages, useLanguageName } from '../lib/btLang';
 import { Companion } from '../components/Companion';
 import { Btn, Icon, IconBtn, Sheet, StarIcon, go } from '../components/ui';
 
@@ -459,6 +459,7 @@ function Overview({ child }: { child: Child }) {
 function SettingsPanel({ child }: { child: Child }) {
   const { db } = useChild();
   const s = settingsFor(child.id, db);
+  const languageName = useLanguageName();
   const set = (p: Partial<Settings>) => actions.updateSettings(child.id, p);
   const slider = (key: 'music' | 'sfx' | 'voice', label: string) => (
     <label className="setting">
@@ -477,11 +478,9 @@ function SettingsPanel({ child }: { child: Child }) {
       <section className="card">
         <h2>Language</h2>
         <div className="seg small">
-          {LANGS.map((l) => (
-            <button type="button" key={l.id} className={s.lang === l.id ? 'is-on' : ''} onClick={() => set({ lang: l.id })}>{l.label}</button>
-          ))}
+          <button type="button" className="is-on" onClick={openLanguages} translate="no">🌐 {languageName}</button>
         </div>
-        <p className="help">Narration uses this device's voices. If a Tamil or Hindi voice isn't installed, the device reads with its default voice.</p>
+        <p className="help">Narration uses this device's voices. It reads in Tamil or Hindi when that language is picked, and in English for the others.</p>
       </section>
       <section className="card">
         <h2>Sound</h2>

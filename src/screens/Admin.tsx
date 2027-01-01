@@ -512,7 +512,7 @@ function Assets() {
             {assets.map((a) => (
               <li key={a.id}>
                 {a.kind === 'image' ? <img src={urls[a.id]} alt="" /> : <audio controls src={urls[a.id]} />}
-                <span className="pr-name"><b>{a.name}</b><small>{a.type} · {Math.round(a.size / 1024)} KB · used by {usedBy(a.id)} question{usedBy(a.id) === 1 ? '' : 's'}</small></span>
+                <span className="pr-name"><b>{a.name}</b><small>{a.type} · {Math.round(a.size / 1024)} KB · {`used by ${usedBy(a.id)} ${usedBy(a.id) === 1 ? 'question' : 'questions'}`}</small></span>
                 <IconBtn icon="trash" label={`Delete ${a.name}`} onClick={() => setConfirm(a)} />
               </li>
             ))}

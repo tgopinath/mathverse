@@ -3,6 +3,8 @@ import { useChild } from './lib/hooks';
 import { useContent } from './lib/content';
 import { setAudioPrefs } from './lib/audio';
 import { LANGS } from './lib/i18n';
+import { followLang } from './lib/btLang';
+import { actions } from './lib/store';
 import { useRoute } from './components/ui';
 import { Home, Profiles, Setup, Welcome } from './screens/Child';
 import { WorldMap, WorldScreen } from './screens/World';
@@ -22,8 +24,14 @@ export function App() {
     const root = document.documentElement;
     root.dataset.reducedMotion = String(settings.reducedMotion);
     root.dataset.contrast = settings.highContrast ? 'high' : 'normal';
-    root.lang = LANGS.find((l) => l.id === settings.lang)!.speech;
+    if (settings.lang !== 'en') root.lang = LANGS.find((l) => l.id === settings.lang)!.speech;
   }, [settings]);
+
+  // The shared language choice applies to every child on this device.
+  useEffect(() => {
+    if (child) return followLang(settings.lang, (lang) => actions.updateSettings(child.id, { lang }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the older saved choice is only read when the child changes
+  }, [child?.id]);
 
   const [path, query = ''] = route.split('?');
   const params = new URLSearchParams(query);
